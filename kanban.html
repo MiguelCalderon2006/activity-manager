@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Kanban View</h1>
+    <nav>
+      <button type="button" id="create-task-btn">Create new task</button>
+      <button type="button" id="delete-task-btn">Delete task</button>
+      <button type="button" class="btn-danger" id="confirm-delete-btn" hidden>Delete selected</button>
+      <button type="button" id="cancel-delete-btn" hidden>Cancel</button>
+      <a href="index.html" class="btn" id="list-view-btn">List view</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="kanban-board" aria-label="Tasks grouped by group">
+      <!-- To be rendered by script. One column per group: -->
+      <section class="kanban-column" data-group="Group name">
+        <h2>Group name</h2>
+        <ul>
+          <li data-id="123">
+            <input type="checkbox" class="delete-checkbox" hidden>
+            <a class="task-name" href="task.html?id=123">Task name</a>
+            <span class="task-due">Due date</span>
+            <p class="task-description">Description</p>
+          </li>
+        </ul>
+      </section>
+    </section>
+    <p id="empty-message" hidden>No tasks yet. Create your first task.</p>
+  </main>
+</body>
+</html>

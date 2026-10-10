@@ -4,8 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Activity Manager</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+   <header>
+   <h1>Task Overview</h1> 
+   <button type="button" id="create-task-btn">Create new task</button>
+   <button type="button" id="delete-task-btn">Delete task</button>
+   <button type="button" class="btn-danger" id="confirm-delete-btn" hidden>Delete selected</button>
+   <button type="button" id="cancel-delete-btn" hidden>Cancel</button>
+   <a href="kanban.html" class="btn" id="kanban-view-btn">Kanban view</a>
+   </header>
+   <main>
+        <section id="task-list-section" aria-label="Tasks">
+            <ul id="task-list">
+              <!-- Eventually rendered by script. Each item looks like:-->
+              <li data-id="123">
+                <input type="checkbox" class="delete-checkbox" hidden aria-label="Select task to delete">
+                <a class="task-name" href="task.html?id=123">Task name</a>
+                <span class="task-due">09/04/2003</span>
+                <span class="task-group">Group</span>
+                <p class="task-description">Description</p>
+              </li>
+            </ul>
+        <p id="empty-message" hidden>No tasks yet. Create your first task.</p>
+        </section>
+   </main>
 </body>
 </html>
