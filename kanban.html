@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Activity Manager</title>
+  <title>Kanban View</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
   <header>
     <h1>Kanban View</h1>
     <nav>
       <button type="button" id="create-task-btn">Create new task</button>
       <button type="button" id="delete-task-btn">Delete task</button>
-      <button type="button" class="btn-danger" id="confirm-delete-btn" hidden>Delete selected</button>
+      <button type="button" id="confirm-delete-btn" hidden>Delete selected</button>
       <button type="button" id="cancel-delete-btn" hidden>Cancel</button>
       <a href="index.html" class="btn" id="list-view-btn">List view</a>
     </nav>
@@ -22,21 +20,121 @@
 
   <main>
     <section id="kanban-board" aria-label="Tasks grouped by group">
-      <!-- To be rendered by script. One column per group: -->
+      <!-- Rendered by script below. One column per group:
       <section class="kanban-column" data-group="Group name">
         <h2>Group name</h2>
         <ul>
           <li data-id="123">
             <input type="checkbox" class="delete-checkbox" hidden>
-            <a class="task-name" href="tasks.html?id=123">Task name</a>
+            <a href="task.html?id=123">Task name</a>
             <span class="task-due">Due date</span>
-            <p class="task-description">Description</p>
           </li>
         </ul>
       </section>
+      -->
     </section>
     <p id="empty-message" hidden>No tasks yet. Create your first task.</p>
   </main>
-</body>
 
+  <script src="tasks.js"></script>
+  <script>
+    const board = document.getElementById("kanban-board");
+    const emptyMessage = document.getElementById("empty-message");
+    const createBtn = document.getElementById("create-task-btn");
+    const deleteBtn = document.getElementById("delete-task-btn");
+    const confirmBtn = document.getElementById("confirm-delete-btn");
+    const cancelBtn = document.getElementById("cancel-delete-btn");
+
+    const NO_GROUP = "No group";
+    let deleteMode = false;
+
+    function render() {
+      const tasks = TaskStore.all();
+      board.innerHTML = "";
+      emptyMessage.hidden = tasks.length > 0;
+
+      // Group tasks by their group metadata
+      const groups = {};
+      tasks.forEach((task) => {
+        const key = task.group || NO_GROUP;
+        (groups[key] = groups[key] || []).push(task);
+      });
+
+      Object.entries(groups).forEach(([groupName, groupTasks]) => {
+        const column = document.createElement("section");
+        column.className = "kanban-column";
+        column.dataset.group = groupName;
+
+        const heading = document.createElement("h2");
+        heading.textContent = groupName;
+
+        const ul = document.createElement("ul");
+
+        groupTasks.forEach((task) => {
+          const li = document.createElement("li");
+          li.dataset.id = task.id;
+
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.className = "delete-checkbox";
+          checkbox.setAttribute("aria-label", "Select " + task.name + " to delete");
+          checkbox.hidden = !deleteMode;
+
+          const link = document.createElement("a");
+          link.href = "task.html?id=" + encodeURIComponent(task.id);
+          link.className = "task-name";
+          link.textContent = task.name || "(Untitled task)";
+
+          const due = document.createElement("span");
+          due.className = "task-due";
+          due.textContent = task.dueDate;
+
+          const group = document.createElement("span");
+          group.className = "task-group";
+          group.textContent = task.group;
+
+          const description = document.createElement("p");
+          description.className = "task-description";
+          description.textContent = task.description;
+
+          li.append(checkbox, link, due, group, description);
+          ul.appendChild(li);
+        });
+
+        column.append(heading, ul);
+        board.appendChild(column);
+      });
+    }
+
+    function setDeleteMode(on) {
+      deleteMode = on;
+      deleteBtn.hidden = on;
+      confirmBtn.hidden = !on;
+      cancelBtn.hidden = !on;
+      board.querySelectorAll(".delete-checkbox").forEach((cb) => {
+        cb.hidden = !on;
+        if (!on) cb.checked = false;
+      });
+    }
+
+    createBtn.addEventListener("click", () => {
+      const task = TaskStore.create({ name: "New task" });
+      window.location.href = "task.html?id=" + encodeURIComponent(task.id);
+    });
+
+    deleteBtn.addEventListener("click", () => setDeleteMode(true));
+    cancelBtn.addEventListener("click", () => setDeleteMode(false));
+
+    confirmBtn.addEventListener("click", () => {
+      const ids = [...board.querySelectorAll(".delete-checkbox:checked")].map(
+        (cb) => cb.closest("li").dataset.id
+      );
+      if (ids.length) TaskStore.remove(ids);
+      render();
+      setDeleteMode(false);
+    });
+
+    render();
+  </script>
+</body>
 </html>

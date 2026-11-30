@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Description</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 style="text-align: center;">Task Description</h1>
+  </header>
+
+  <main>
+    <form id="task-form">
+      <div class="input-container">
+        <label for="task-name">Task name</label>
+        <input type="text" id="task-name" name="name" required>
+      </div>
+
+      <div class="input-container">
+        <label for="task-group">Group name</label>
+        <input type="text" id="task-group" name="group">
+      </div>
+
+      <div class="input-container">
+        <label for="task-description">Description</label>
+        <textarea id="task-description" name="description" rows="6"></textarea>
+      </div>
+
+      <div class="input-container">
+        <label for="task-due-date">Due date</label>
+        <input type="date" id="task-due-date" name="dueDate">
+      </div>
+
+      <div>
+        <button type="submit" id="save-btn">Save</button>
+        <button type="button" id="cancel-btn">Cancel</button>
+    <button type="button" id="back-btn">Back</button>
+      </div>
+    </form>
+
+    <p id="not-found-message" hidden>This task could not be found.</p>
+  </main>
+
+  <script src="tasks.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const taskId = params.get("id");
+    const form = document.getElementById("task-form");
+    const notFound = document.getElementById("not-found-message");
+
+    // Where "Back" and "Cancel" return to
+    const returnPage = document.referrer.includes("kanban.html") ? "kanban.html" : "index.html";
+
+    function loadTask() {
+      const task = taskId && TaskStore.get(taskId);
+      if (!task) {
+        form.hidden = true;
+        notFound.hidden = false;
+        return null;
+      }
+      form.elements.name.value = task.name;
+      form.elements.group.value = task.group;
+      form.elements.description.value = task.description;
+      form.elements.dueDate.value = task.dueDate;
+      return task;
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      TaskStore.update(taskId, {
+        name: form.elements.name.value.trim(),
+        group: form.elements.group.value.trim(),
+        description: form.elements.description.value.trim(),
+        dueDate: form.elements.dueDate.value,
+      });
+      window.location.href = returnPage;
+    });
+
+    // Cancel: discard edits and reload the saved values
+    document.getElementById("cancel-btn").addEventListener("click", () => {
+      window.location.href = returnPage;
+    });
+
+    document.getElementById("back-btn").addEventListener("click", () => {
+      window.location.href = returnPage;
+    });
+
+    loadTask();
+  </script>
+</body>
+</html>

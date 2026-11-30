@@ -1,6 +1,5 @@
 h1 {
     font-family: Helvetica, Arial, sans-serif;
-    text-align: center;
 }
 
 h2 {
@@ -52,6 +51,7 @@ button, .btn {
     padding: 0.25rem 0.5rem;
     color: white;
     font-weight: bolder;
+    margin-left: 0.75rem;
 
 }
 
@@ -62,6 +62,7 @@ button, .btn {
     padding: 0.25rem 0.5rem;
     color: grey;
     font-weight: bolder;
+    margin-left: 0.75rem;
 }
 
 .task-description {
