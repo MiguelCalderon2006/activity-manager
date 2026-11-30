@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Task Overview</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <header>
     <h1>Task Overview</h1>
     <nav>
-      <button type="button" id="create-task-btn">Create new task</button>
+      <a href="task.html" class="btn" id="create-task-btn">Create new task</a>
       <button type="button" id="delete-task-btn">Delete task</button>
       <button type="button" class="btn-danger" id="confirm-delete-btn" hidden>Delete selected</button>
       <button type="button" id="cancel-delete-btn" hidden>Cancel</button>
@@ -62,7 +64,7 @@
 
         const link = document.createElement("a");
         link.href = "task.html?id=" + encodeURIComponent(task.id);
-        link.className = "task-name";  
+        link.className = "task-name";
         link.textContent = task.name || "(Untitled task)";
 
         const group = document.createElement("span");
@@ -93,12 +95,6 @@
       });
     }
 
-    createBtn.addEventListener("click", () => {
-      // Creates a blank task and opens it in the description page for editing
-      const task = TaskStore.create({ name: "New task" });
-      window.location.href = "task.html?id=" + encodeURIComponent(task.id);
-    });
-
     deleteBtn.addEventListener("click", () => setDeleteMode(true));
     cancelBtn.addEventListener("click", () => setDeleteMode(false));
 
@@ -114,4 +110,5 @@
     render();
   </script>
 </body>
+
 </html>

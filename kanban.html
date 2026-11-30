@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kanban View</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <header>
     <h1>Kanban View</h1>
     <nav>
-      <button type="button" id="create-task-btn">Create new task</button>
+      <a href="task.html" class="btn" id="create-task-btn">Create new task</a>
       <button type="button" id="delete-task-btn">Delete task</button>
       <button type="button" id="confirm-delete-btn" hidden>Delete selected</button>
       <button type="button" id="cancel-delete-btn" hidden>Cancel</button>
@@ -117,11 +119,6 @@
       });
     }
 
-    createBtn.addEventListener("click", () => {
-      const task = TaskStore.create({ name: "New task" });
-      window.location.href = "task.html?id=" + encodeURIComponent(task.id);
-    });
-
     deleteBtn.addEventListener("click", () => setDeleteMode(true));
     cancelBtn.addEventListener("click", () => setDeleteMode(false));
 
@@ -137,4 +134,5 @@
     render();
   </script>
 </body>
+
 </html>

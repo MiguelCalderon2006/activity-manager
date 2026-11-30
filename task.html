@@ -54,6 +54,8 @@
     const returnPage = document.referrer.includes("kanban.html") ? "kanban.html" : "index.html";
 
     function loadTask() {
+      if (!taskId) return null;
+
       const task = taskId && TaskStore.get(taskId);
       if (!task) {
         form.hidden = true;
@@ -69,12 +71,18 @@
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      TaskStore.update(taskId, {
+      const values = {
         name: form.elements.name.value.trim(),
         group: form.elements.group.value.trim(),
         description: form.elements.description.value.trim(),
         dueDate: form.elements.dueDate.value,
-      });
+      };
+
+      if (taskId) {
+        TaskStore.update(taskId, values);
+      } else {
+        TaskStore.create(values);
+      }
       window.location.href = returnPage;
     });
 
