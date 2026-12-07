@@ -66,8 +66,6 @@ button, .btn {
 }
 
 .task-card {
-    display: flex;
-    flex-direction: column;
     gap: 0.35rem;
     padding: 0.5rem 0.75rem;
     background: var(--card);
@@ -83,14 +81,16 @@ button, .btn {
 
 /* Shared date and group badge styling */
 .task-due, .task-group {
+    margin-left: 0.25rem;
+    margin-top: 0.25rem;
     border-radius: 2rem;
     padding: 0.25rem 0.5rem;
     font-weight: bold;
+    text-align: center;
 }
 
 .task-due {
     font-family: inherit;
-    text-align: center;
     background-color: var(--due);
     color: var(--card);
 }
