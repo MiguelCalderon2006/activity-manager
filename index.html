@@ -18,11 +18,11 @@
 
   <main>
     <section id="task-list-section" aria-label="Tasks">
-      <ul id="task-list">
+      <ul id="task-list" class="task-list">
         <!-- Rendered by script below. Each item looks like:
-        <li data-id="123">
-          <input type="checkbox" class="delete-checkbox" hidden aria-label="Select task to delete">
-          <a href="task.html?id=123">Task name</a>
+        <li class="task-card" data-id="123">
+          <input type="checkbox" class="checkbox" hidden aria-label="Select task to delete">
+          <a href="task.html?id=123" class="task-name">Task name</a>
           <span class="task-group">Group</span>
           <span class="task-due">Due date</span>
         </li>
@@ -48,6 +48,7 @@
 
       tasks.forEach((task) => {
         const li = document.createElement("li");
+        li.className = "task-card";
         li.dataset.id = task.id;
         li.classList.toggle("completed", Boolean(task.completed));
 
@@ -61,11 +62,11 @@
         link.className = "task-name";
         link.textContent = task.name || "(Untitled task)";
 
-        const group = task.group ? document.createElement("span") : "" ;
+        const group = task.group ? document.createElement("span") : "";
         group.className = "task-group";
         group.textContent = task.group;
 
-        const due = task.dueDate? createDueDate(task) : "";
+        const due = task.dueDate ? createDueDate(task) : "";
 
         const description = document.createElement("p");
         description.className = "task-description";

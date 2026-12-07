@@ -1,117 +1,62 @@
+:root {
+    --card: #ffffff;
+    --column: #e9ecef;
+    --due: #495057;
+    --background: #F8F9FA;
+}
+
+body {
+    font-family: Helvetica, Arial, sans-serif;
+    height: 100%;
+    background-color: var(--background);
+}
+
 h1 {
-    font-family: Helvetica, Arial, sans-serif;
     text-align: center;
+    font-size: 3rem;
 }
 
-h2 {
-    font-family: Helvetica, Arial, sans-serif;
-}
+    nav {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+    }
 
-li.completed .task-name,
-li.completed .task-group,
-li.completed .task-due,
-li.completed .task-description {
-  text-decoration: line-through;
-}
 
-/* universal style for buttons */
+
+/* Buttons*/
+
 button, .btn {
-    font-family: Helvetica, Arial, sans-serif;
+    font-family: inherit;
     font-weight: bold;
-    border-radius: 2rem;
-    background-color:black;
     font-size: 1rem;
+    border-radius: 2rem;
+    background-color: black;
+    color: white;
     padding: 0.25rem 0.5rem;
     border: none;
     text-decoration: none;
-    color: white;
-
 }
 
-/* style for buttons with permanent effects like Delete */
 .btn-danger {
-    font-family: Helvetica, Arial, sans-serif;
-    font-weight: bold;
-    border-radius: 2rem;
     background-color: maroon;
-    font-size: 1rem;
-    padding: 0.25rem 0.5rem;
-    border: none;
-    text-decoration: none;
-    color: white;
 }
 
-/* ------------ */
-/* task styling */
-/* ------------ */
 
-.task-name {
-    font-family: Helvetica, Arial, sans-serif;
-    text-align: center;
-    font-weight: bold;
-    text-decoration: none;
-    color: black;
-}
-
-.task-due {
-    font-family: Helvetica, Arial, sans-serif;
-    text-align: center;
-    border-radius: 2rem;
-    background-color: gray;
-    padding: 0.25rem 0.5rem;
-    color: white;
-    font-weight: bolder;
-    margin-left: 0.75rem;
-
-}
-
-.task-group {
-    font-family: Helvetica, Arial, sans-serif;
-    border-radius: 2rem;
-    background-color: lightgray;
-    padding: 0.25rem 0.5rem;
-    color: grey;
-    font-weight: bolder;
-    margin-left: 0.75rem;
-}
-
-.task-description {
-    font-family: Helvetica, Arial, sans-serif;
-    color: grey;
-    font-size: 0.9rem;
-    margin-top: 0.5rem;
-}
-
-/* -------------------- */
-/* Kanban Board Styling */
-/* -------------------- */
-
-/* The board: columns sit in a horizontal row */
-#kanban-board {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;   /* columns are only as tall as their content */
-    gap: 1rem;
-    overflow-x: auto;          /* scroll sideways if there are many groups */
-    padding-bottom: 1rem;
-    margin-top: 1rem;
-}
-
-/* Each group is one column */
-.kanban-column {
-    flex: 0 0 280px;           /* fixed width, don't shrink or grow */
+/* Task Styling   */
+#task-list-section {
+    width: 30rem;
+    margin: 3rem auto 0;
     padding: 0.75rem;
-    background: #f3f4f6;
-    border-radius: 0.5em;
+    background: var(--column);
+    border-radius: 0.5rem;
 }
 
-.kanban-column h2 {
-    margin: 0 0 0.75rem;
-    font-size: 1rem;
+#task-list {
+    width: 100%;
 }
 
-/* Tasks inside a column stack vertically */
-.kanban-column ul {
+.task-list {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -120,34 +65,100 @@ button, .btn {
     list-style: none;
 }
 
-/* Each task as a card */
-.kanban-column li {
+.task-card {
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
     padding: 0.5rem 0.75rem;
-    background: #ffffff;
+    background: var(--card);
     border-radius: 0.375rem;
 }
 
-/* ----------- */
-/* Task Editor */
-/* ----------- */
-.input-container {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem; /* Controls the space between the label and input */
-    margin-bottom: 1rem;
+.task-name {
+    text-align: center;
+    font-weight: bold;
+    text-decoration: none;
+    color: black;
 }
 
-.input-container label {
-    font-family: Helvetica, Arial, sans-serif;
+/* Shared date and group badge styling */
+.task-due, .task-group {
+    border-radius: 2rem;
+    padding: 0.25rem 0.5rem;
     font-weight: bold;
-    font-size: 1.25rem;
 }
+
+.task-due {
+    font-family: inherit;
+    text-align: center;
+    background-color: var(--due);
+    color: var(--card);
+}
+
+.task-group {
+    background-color: lightgray;
+    color: grey;
+}
+
+.task-description {
+    color: grey;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+/* Completed tasks */
+.completed .task-name,
+.completed .task-group,
+.completed .task-due,
+.completed .task-description {
+    text-decoration: line-through;
+}
+
+
+
+/* Kanban Board */
+
+/* Board with horizontal columns */
+#kanban-board {
+    height: 80vh;
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    margin-top: 3rem;
+}
+
+/* Individual group column */
+.kanban-column {
+    flex: 0 0 17rem;
+    padding: 0.75rem;
+    background: var(--column);
+    border-radius: 0.5rem;
+}
+
+.kanban-column h2 {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+}
+
+
+/* Task Editor*/
 
 #task-form {
     width: 100%;
     max-width: 35rem;
     margin: 0 auto;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-bottom: 1rem;
+}
+
+.input-container label {
+    font-weight: bold;
+    font-size: 1.25rem;
 }

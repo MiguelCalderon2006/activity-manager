@@ -21,10 +21,10 @@
       <!-- Rendered by script below. One column per group:
       <section class="kanban-column" data-group="Group name">
         <h2>Group name</h2>
-        <ul>
-          <li data-id="123">
-            <input type="checkbox" class="delete-checkbox" hidden>
-            <a href="task.html?id=123">Task name</a>
+        <ul class="task-list">
+          <li class="task-card" data-id="123">
+            <input type="checkbox" class="checkbox" hidden>
+            <a href="task.html?id=123" class="task-name">Task name</a>
             <span class="task-due">Due date</span>
           </li>
         </ul>
@@ -65,9 +65,11 @@
         heading.textContent = groupName;
 
         const ul = document.createElement("ul");
+        ul.className = "task-list";
 
         groupTasks.forEach((task) => {
           const li = document.createElement("li");
+          li.className = "task-card";
           li.dataset.id = task.id;
           li.classList.toggle("completed", Boolean(task.completed));
 
@@ -81,7 +83,7 @@
           link.className = "task-name";
           link.textContent = task.name || "(Untitled task)";
 
-         const due = task.dueDate ? createDueDate(task) : "";
+          const due = task.dueDate ? createDueDate(task) : "";
 
           const description = document.createElement("p");
           description.className = "task-description";
