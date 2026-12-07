@@ -12,10 +12,6 @@
   <header>
     <h1>Task Overview</h1>
     <nav>
-      <a href="task.html" class="btn" id="create-task-btn">Create new task</a>
-      <button type="button" id="delete-task-btn">Delete task</button>
-      <button type="button" class="btn-danger" id="confirm-delete-btn" hidden>Delete selected</button>
-      <button type="button" id="cancel-delete-btn" hidden>Cancel</button>
       <a href="kanban.html" class="btn" id="kanban-view-btn">Kanban view</a>
     </nav>
   </header>
@@ -37,13 +33,11 @@
   </main>
 
   <script src="tasks.js"></script>
+  <script src="dateFunctions.js"></script>
+  <script src="toolbar.js"></script>
   <script>
     const list = document.getElementById("task-list");
     const emptyMessage = document.getElementById("empty-message");
-    const createBtn = document.getElementById("create-task-btn");
-    const deleteBtn = document.getElementById("delete-task-btn");
-    const confirmBtn = document.getElementById("confirm-delete-btn");
-    const cancelBtn = document.getElementById("cancel-delete-btn");
 
     let deleteMode = false;
 
@@ -55,25 +49,23 @@
       tasks.forEach((task) => {
         const li = document.createElement("li");
         li.dataset.id = task.id;
+        li.classList.toggle("completed", Boolean(task.completed));
 
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
-        checkbox.className = "delete-checkbox";
-        checkbox.setAttribute("aria-label", "Select " + task.name + " to delete");
-        checkbox.hidden = !deleteMode;
+        checkbox.className = "checkbox";
+        checkbox.hidden = !toolbar.isSelecting();
 
         const link = document.createElement("a");
         link.href = "task.html?id=" + encodeURIComponent(task.id);
         link.className = "task-name";
         link.textContent = task.name || "(Untitled task)";
 
-        const group = document.createElement("span");
+        const group = task.group ? document.createElement("span") : "" ;
         group.className = "task-group";
         group.textContent = task.group;
 
-        const due = document.createElement("span");
-        due.className = "task-due";
-        due.textContent = task.dueDate;
+        const due = task.dueDate? createDueDate(task) : "";
 
         const description = document.createElement("p");
         description.className = "task-description";
@@ -84,27 +76,10 @@
       });
     }
 
-    function setDeleteMode(on) {
-      deleteMode = on;
-      deleteBtn.hidden = on;
-      confirmBtn.hidden = !on;
-      cancelBtn.hidden = !on;
-      list.querySelectorAll(".delete-checkbox").forEach((cb) => {
-        cb.hidden = !on;
-        if (!on) cb.checked = false;
-      });
-    }
-
-    deleteBtn.addEventListener("click", () => setDeleteMode(true));
-    cancelBtn.addEventListener("click", () => setDeleteMode(false));
-
-    confirmBtn.addEventListener("click", () => {
-      const ids = [...list.querySelectorAll(".delete-checkbox:checked")].map(
-        (cb) => cb.closest("li").dataset.id
-      );
-      if (ids.length) TaskStore.remove(ids);
-      render();
-      setDeleteMode(false);
+    const toolbar = setupToolbar({
+      nav: document.querySelector("nav"),
+      container: list,
+      onChange: render
     });
 
     render();

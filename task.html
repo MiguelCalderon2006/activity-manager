@@ -36,7 +36,6 @@
       <div>
         <button type="submit" id="save-btn">Save</button>
         <button type="button" id="cancel-btn">Cancel</button>
-    <button type="button" id="back-btn">Back</button>
       </div>
     </form>
 
@@ -88,10 +87,6 @@
 
     // Cancel: discard edits and reload the saved values
     document.getElementById("cancel-btn").addEventListener("click", () => {
-      window.location.href = returnPage;
-    });
-
-    document.getElementById("back-btn").addEventListener("click", () => {
       window.location.href = returnPage;
     });
 

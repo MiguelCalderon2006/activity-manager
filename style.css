@@ -1,9 +1,17 @@
 h1 {
     font-family: Helvetica, Arial, sans-serif;
+    text-align: center;
 }
 
 h2 {
     font-family: Helvetica, Arial, sans-serif;
+}
+
+li.completed .task-name,
+li.completed .task-group,
+li.completed .task-due,
+li.completed .task-description {
+  text-decoration: line-through;
 }
 
 /* universal style for buttons */
@@ -39,6 +47,7 @@ button, .btn {
 
 .task-name {
     font-family: Helvetica, Arial, sans-serif;
+    text-align: center;
     font-weight: bold;
     text-decoration: none;
     color: black;
@@ -46,6 +55,7 @@ button, .btn {
 
 .task-due {
     font-family: Helvetica, Arial, sans-serif;
+    text-align: center;
     border-radius: 2rem;
     background-color: gray;
     padding: 0.25rem 0.5rem;
@@ -68,6 +78,8 @@ button, .btn {
 .task-description {
     font-family: Helvetica, Arial, sans-serif;
     color: grey;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
 }
 
 /* -------------------- */
