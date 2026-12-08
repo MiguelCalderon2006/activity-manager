@@ -17,6 +17,7 @@
   </header>
 
   <main>
+    <p id="empty-message" style="text-align: center;" hidden>No tasks yet. Create your first task.</p>
     <section id="kanban-board" aria-label="Tasks grouped by group">
       <!-- Rendered by script below. One column per group:
       <section class="kanban-column" data-group="Group name">
@@ -31,7 +32,6 @@
       </section>
       -->
     </section>
-    <p id="empty-message" hidden>No tasks yet. Create your first task.</p>
   </main>
 
   <script src="tasks.js"></script>
@@ -76,7 +76,7 @@
           const checkbox = document.createElement("input");
           checkbox.type = "checkbox";
           checkbox.className = "checkbox";
-          checkbox.hidden = !toolbar.isSelecting();
+          checkbox.hidden = toolbar.isSelecting();
 
           const link = document.createElement("a");
           link.href = "task.html?id=" + encodeURIComponent(task.id);

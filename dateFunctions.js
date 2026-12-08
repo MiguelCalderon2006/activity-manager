@@ -15,7 +15,7 @@ function createDueDate(task) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "task-due";
-  button.textContent = displayDate(task.dueDate) || "Add date";
+  button.textContent = displayDate(task.dueDate);
 
   button.addEventListener("click", () => {
     const input = document.createElement("input");

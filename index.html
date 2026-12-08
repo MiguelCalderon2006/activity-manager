@@ -55,7 +55,7 @@
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
         checkbox.className = "checkbox";
-        checkbox.hidden = !toolbar.isSelecting();
+        checkbox.hidden = toolbar.isSelecting();
 
         const link = document.createElement("a");
         link.href = "task.html?id=" + encodeURIComponent(task.id);

@@ -50,5 +50,5 @@ function setupToolbar({ nav, container, onChange }) {
     onChange();
   });
 
-  return { isSelecting: () => mode !== null };
+  return { isSelecting: () => mode === null };
 } 

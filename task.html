@@ -57,7 +57,7 @@
     function loadTask() {
       if (!taskId) return null;
 
-      const task = taskId && TaskStore.get(taskId);
+      const task = TaskStore.get(taskId);
       if (!task) {
         form.hidden = true;
         notFound.hidden = false;
